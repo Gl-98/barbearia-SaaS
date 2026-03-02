@@ -1,6 +1,4 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
 
 @layer base {
   :root {
@@ -47,14 +45,10 @@
     --input: 45 45 45;
     --ring: 212 212 212;
   }
-}
 
-@layer base {
-  * {
-    @apply border-border;
-  }
-  body {
-    @apply bg-background text-foreground;
+  html {
+    background-color: rgb(var(--background));
+    color: rgb(var(--foreground));
   }
 }
 

@@ -138,87 +138,90 @@ export function CustomerForm({
         Voltar
       </Button>
 
-      <h2 className="text-xl font-semibold mb-4">Confirme seus dados</h2>
+      <h2 className="text-2xl font-bold mb-4 text-black">Confirme seus dados</h2>
 
       <div className="grid gap-6 md:grid-cols-2">
         {/* Resumo do agendamento */}
-        <Card>
-          <CardHeader>
-            <CardTitle>Resumo do Agendamento</CardTitle>
+        <Card className="border-2 border-gray-200">
+          <CardHeader className="bg-black text-white border-b-2 border-gray-200">
+            <CardTitle className="text-amber-400">Resumo do Agendamento</CardTitle>
           </CardHeader>
-          <CardContent className="space-y-3">
-            <div>
-              <p className="text-sm text-muted-foreground">Serviço</p>
-              <p className="font-semibold">{service.name}</p>
-              <p className="text-sm text-muted-foreground">
-                {service.duration_minutes} min • {formatCurrency(service.price)}
+          <CardContent className="space-y-3 pt-6">
+            <div className="pb-3 border-b border-gray-200">
+              <p className="text-sm font-semibold text-gray-600">Serviço</p>
+              <p className="font-bold text-black text-lg">{service.name}</p>
+              <p className="text-sm text-gray-600 mt-1">
+                {service.duration_minutes} min • <span className="font-bold text-amber-600">{formatCurrency(service.price)}</span>
               </p>
             </div>
 
             {barber && barber !== 'any' && (
-              <div>
-                <p className="text-sm text-muted-foreground">Profissional</p>
-                <p className="font-semibold">{barber.name}</p>
+              <div className="pb-3 border-b border-gray-200">
+                <p className="text-sm font-semibold text-gray-600">Profissional</p>
+                <p className="font-bold text-black">{barber.name}</p>
               </div>
             )}
 
             <div>
-              <p className="text-sm text-muted-foreground">Data e Horário</p>
-              <p className="font-semibold">
-                {format(date, "dd 'de' MMMM", { locale: ptBR })} às {time}
+              <p className="text-sm font-semibold text-gray-600">Data e Horário</p>
+              <p className="font-bold text-black text-lg">
+                {format(date, "dd 'de' MMMM", { locale: ptBR })} às <span className="text-amber-600">{time}</span>
               </p>
             </div>
           </CardContent>
         </Card>
 
         {/* Formulário */}
-        <Card>
-          <CardHeader>
-            <CardTitle>Seus Dados</CardTitle>
+        <Card className="border-2 border-gray-200">
+          <CardHeader className="bg-black text-white border-b-2 border-gray-200">
+            <CardTitle className="text-amber-400">Seus Dados</CardTitle>
           </CardHeader>
-          <CardContent>
+          <CardContent className="pt-6">
             <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
               <div>
-                <Label htmlFor="name">Nome completo *</Label>
+                <Label htmlFor="name" className="font-bold text-black">Nome completo *</Label>
                 <Input
                   id="name"
                   {...register('name')}
                   placeholder="João Silva"
+                  className="border-2 border-gray-300 focus:border-amber-500 focus:ring-amber-500"
                 />
                 {errors.name && (
-                  <p className="text-sm text-destructive mt-1">
+                  <p className="text-sm text-red-600 font-semibold mt-1">
                     {errors.name.message}
                   </p>
                 )}
               </div>
 
               <div>
-                <Label htmlFor="phone">Telefone/WhatsApp *</Label>
+                <Label htmlFor="phone" className="font-bold text-black">Telefone/WhatsApp *</Label>
                 <Input
                   id="phone"
                   {...register('phone')}
                   placeholder="11999999999"
                   maxLength={11}
+                  className="border-2 border-gray-300 focus:border-amber-500 focus:ring-amber-500"
                 />
                 {errors.phone && (
-                  <p className="text-sm text-destructive mt-1">
+                  <p className="text-sm text-red-600 font-semibold mt-1">
                     {errors.phone.message}
                   </p>
                 )}
               </div>
 
               <div>
-                <Label htmlFor="notes">Observações (opcional)</Label>
+                <Label htmlFor="notes" className="font-bold text-black">Observações (opcional)</Label>
                 <Input
                   id="notes"
                   {...register('notes')}
                   placeholder="Alguma preferência ou observação?"
+                  className="border-2 border-gray-300 focus:border-amber-500 focus:ring-amber-500"
                 />
               </div>
 
               <Button
                 type="submit"
-                className="w-full"
+                className="w-full bg-black text-amber-400 font-bold hover:bg-amber-600 hover:text-black border-2 border-amber-400 h-12 text-base"
                 disabled={createAppointmentMutation.isPending}
               >
                 {createAppointmentMutation.isPending

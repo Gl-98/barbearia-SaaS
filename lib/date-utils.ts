@@ -1,10 +1,10 @@
 import { addMinutes, format, parse, isBefore, isAfter, isEqual } from 'date-fns'
-import { ptBR } from 'date-fns/locale'
+import { pt } from 'date-fns/locale'
 import { TimeSlot } from '@/types/database'
 
 export function formatDate(date: Date | string, formatStr: string = 'dd/MM/yyyy'): string {
   const dateObj = typeof date === 'string' ? new Date(date) : date
-  return format(dateObj, formatStr, { locale: ptBR })
+  return format(dateObj, formatStr, { locale: pt })
 }
 
 export function formatTime(time: string): string {
